@@ -71,4 +71,4 @@ def test_cli_init_new_post_and_build(tmp_path: Path) -> None:
         ["build", str(blog_dir), "-o", str(out_dir), "--include-drafts"],
     )
     assert res.exit_code == 0
-    assert "4 posts published" in res.output
+    assert "4 posts published" in " ".join(res.output.split())
